@@ -30,3 +30,18 @@ describe('ToggleSwitch Component', () => {
     expect(screen.getByText('Modo Oscuro')).toBeInTheDocument();
   });
 });
+
+it('should render checked when defaultChecked is true', () => {
+  render(
+    <ToggleSwitch
+      label="Activar"
+      defaultChecked={true}
+    />
+  );
+
+  const toggle = screen.getByRole('checkbox', {
+    name: /activar/i,
+  });
+
+  expect(toggle).toBeChecked();
+});
